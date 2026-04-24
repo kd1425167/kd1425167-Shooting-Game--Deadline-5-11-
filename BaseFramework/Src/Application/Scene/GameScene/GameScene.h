@@ -7,7 +7,7 @@ class GameScene :public BaseScene
 public:
 
 	GameScene() { Init(); };		//生成時に呼び出される
-	~GameScene() { Release(); };	//破棄時に呼び出される
+	~GameScene() { };	//破棄時に呼び出される
 
 	void Init()override;		//初期化
 	void Update()override;		//更新

@@ -291,6 +291,9 @@
     <ClInclude Include="Src\Application\Scene\SettingScene\SettingScene.h">
       <Filter>Src\Application\Scene\SettingScene</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\Scene\SceneManager.h">
+      <Filter>Src\Application\Scene</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -454,6 +457,9 @@
     </ClCompile>
     <ClCompile Include="Src\Application\Scene\SettingScene\SettingScene.cpp">
       <Filter>Src\Application\Scene\SettingScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Scene\SceneManager.cpp">
+      <Filter>Src\Application\Scene</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -1,8 +1,6 @@
 ﻿#include "main.h"
-#include "Scene/GameScene/GameScene.h"
-#include "Scene/ResultScene/ResultScene.h"
-#include "Scene/SettingScene/SettingScene.h"
-#include "Scene/StartScene/StartScene.h"
+#include "Scene/SceneManager.h"
+
 
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
 // エントリーポイント
@@ -61,6 +59,7 @@ void Application::KdPostUpdate()
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
 void Application::PreUpdate()
 {
+	SceneManager::Instance().PreUpdate();
 }
 
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
@@ -68,15 +67,7 @@ void Application::PreUpdate()
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
 void Application::Update()
 {
-	if (GetAsyncKeyState(VK_UP)&0x0800)
-	{
-		m_nowScene = std::make_shared<GameScene>();
-	}
-	if (GetAsyncKeyState(VK_DOWN)&0x0800)
-	{
-		m_nowScene = std::make_shared<StartScene>();
-	}
-	m_nowScene->Update();
+	SceneManager::Instance().Update();
 }
 
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
@@ -180,7 +171,7 @@ void Application::DrawSprite()
 	// 2Dの描画はこの間で行う
 	KdShaderManager::Instance().m_spriteShader.Begin();
 	{
-		m_nowScene->DrawSprite();	//タイトル画面を描画
+		SceneManager::Instance().Draw();	//現在のシーンを描画する
 	}
 	KdShaderManager::Instance().m_spriteShader.End();
 }
@@ -260,8 +251,6 @@ bool Application::Init(int w, int h)
 	//===================================================================
 	// 例えばカーソルを消したい場合
 	//ShowCursor(false);
-
-	m_nowScene = std::make_shared<GameScene>();
 
 	return true;
 }

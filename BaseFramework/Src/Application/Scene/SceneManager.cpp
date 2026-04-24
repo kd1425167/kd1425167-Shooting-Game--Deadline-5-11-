@@ -54,4 +54,7 @@ void SceneManager::ChangeScene(SceneType _Scenetype)
 	default:
 		break;
 	}
+
+	//シーン管理を更新
+	m_currentSceneType = _Scenetype;
 }
