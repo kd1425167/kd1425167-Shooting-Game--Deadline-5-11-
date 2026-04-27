@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "../BaseScene/BaseScene.h"
 
+class BaseObject;
 
 class GameScene :public BaseScene
 {
@@ -12,11 +13,18 @@ public:
 	void Init()override;		//初期化
 	void Update()override;		//更新
 	void DrawSprite()override;	//描画
-	void Release() override;	//解放処理
 
 private:
+	void Release() override;	//解放処理
+
+	//全オブジェクトを可変長配列で管理
+	std::vector<std::shared_ptr<BaseObject>> m_objList;
+
+
 
 	KdTexture m_tex;		//テクスチャ用
 	Math::Vector3 m_pos;	//座標
+
+	
 
 };
