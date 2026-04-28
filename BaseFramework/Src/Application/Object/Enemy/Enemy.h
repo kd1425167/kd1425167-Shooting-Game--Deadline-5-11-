@@ -12,7 +12,9 @@ public:
 	void Draw() override;
 	void Init() override;
 
-private:
+
+	void IsAlive(bool isAlive);
+protected:
 	void Release() override;
 
 	float m_move = 5.0f;

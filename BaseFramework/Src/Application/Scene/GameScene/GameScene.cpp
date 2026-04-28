@@ -41,6 +41,10 @@ void GameScene::Update()
 	{
 		m_objList[i]->Update();
 	}
+
+	IsGetHit();
+
+
 }
 
 void GameScene::DrawSprite()
@@ -57,4 +61,25 @@ void GameScene::DrawSprite()
 
 void GameScene::Release()
 {
+}
+
+void GameScene::IsGetHit()			//当たり判定
+{
+	for (auto& objA : m_objList)
+	{
+		auto enemy = std::dynamic_pointer_cast<Enemy>(objA);
+		if (!enemy)continue;
+
+		for (auto& objB : m_objList)
+		{
+			auto bullet = std::dynamic_pointer_cast<Bullet>(objB);
+			if (!bullet)continue;
+
+			if (enemy->m_pos.x == bullet->m_pos.x)
+			{
+				enemy->IsAlive(false);
+				bullet->OnHit(false);
+			}
+		}
+	}
 }

@@ -14,7 +14,7 @@ public:
 	void Draw() override;
 	void Init() override;
 
-	void Onhit(Enemy* enemy);
+	void OnHit(bool onHit);
 
 private:
 	void Release() override;

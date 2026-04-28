@@ -43,3 +43,8 @@ void Enemy::Init()
 void Enemy::Release()
 {
 }
+
+void Enemy::IsAlive(bool isAlive)
+{
+	m_aliveFlg = isAlive;
+}

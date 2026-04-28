@@ -16,6 +16,7 @@ public:
 
 private:
 	void Release() override;	//解放処理
+	void IsGetHit();
 
 	//全オブジェクトを可変長配列で管理
 	std::vector<std::shared_ptr<BaseObject>> m_objList;

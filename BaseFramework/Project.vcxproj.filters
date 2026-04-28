@@ -100,6 +100,18 @@
     <Filter Include="Src\Application\Object\Bullet">
       <UniqueIdentifier>{7abbb355-74a0-4bd4-9cad-57872f20f77f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\System">
+      <UniqueIdentifier>{e52a1d82-7f77-4e32-a224-413d5d7f87a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\System\InputManager">
+      <UniqueIdentifier>{0a298e3c-85c1-42f3-8fa9-e1cea3d4cb55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\System\TextData">
+      <UniqueIdentifier>{b4acc6a3-95c0-4099-9007-3a6fafe46c67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\System\WordColorRender">
+      <UniqueIdentifier>{24976ae1-11a5-47cd-8ab8-4761db5b096b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -300,6 +312,15 @@
     <ClInclude Include="Src\Application\Object\Bullet\Bullet.h">
       <Filter>Src\Application\Object\Bullet</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\System\InputManager\InputManager.h">
+      <Filter>Src\Application\System\InputManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\System\WordColorRender\WordColorRender.h">
+      <Filter>Src\Application\System\WordColorRender</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\System\TextData\TextData.h">
+      <Filter>Src\Application\System\TextData</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -469,6 +490,15 @@
     </ClCompile>
     <ClCompile Include="Src\Application\Object\Bullet\Bullet.cpp">
       <Filter>Src\Application\Object\Bullet</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\System\InputManager\InputManager.cpp">
+      <Filter>Src\Application\System\InputManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\System\WordColorRender\WordColorRender.cpp">
+      <Filter>Src\Application\System\WordColorRender</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\System\TextData\TextData.cpp">
+      <Filter>Src\Application\System\TextData</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

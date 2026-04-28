@@ -4,16 +4,20 @@ void Bullet::Update()
 {
 	if (m_aliveFlg)
 	{
-		m_pos.x += 5;
+		m_pos.x += 15;
 	}
+
 }
 
 void Bullet::Draw()
 {
-	Math::Color color;
-	color = { 255,255,255 };
+	if (m_aliveFlg)
+	{
+		Math::Color color;
+		color = { 255,255,255 };
 
-	KdShaderManager::Instance().m_spriteShader.DrawCircle(m_pos.x, m_pos.y, 10, &color, true);
+		KdShaderManager::Instance().m_spriteShader.DrawCircle(m_pos.x, m_pos.y, 10, &color, true);
+	}
 }
 
 void Bullet::Init()
@@ -22,9 +26,9 @@ void Bullet::Init()
 	m_aliveFlg = true;
 }
 
-void Bullet::Onhit(Enemy* enemy)
+void Bullet::OnHit(bool onHit)
 {
-	m_aliveFlg = false;		//弾と敵を当たり判定ある時、削除する
+	m_aliveFlg = onHit;		//弾当たり判定ある時、削除する
 }
 
 void Bullet::Release()
