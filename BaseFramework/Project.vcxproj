@@ -286,9 +286,13 @@
     <ClInclude Include="Src\Application\Scene\SceneManager.h" />
     <ClInclude Include="Src\Application\Scene\SettingScene\SettingScene.h" />
     <ClInclude Include="Src\Application\Scene\StartScene\StartScene.h" />
+    <ClInclude Include="Src\Application\System\BulletManager\BulletManager.h" />
+    <ClInclude Include="Src\Application\System\EnemyManager\EnemyManager.h" />
+    <ClInclude Include="Src\Application\System\InputManager\TextMatcher.h" />
     <ClInclude Include="Src\Application\System\InputManager\InputManager.h" />
+    <ClInclude Include="Src\Application\System\TargetSystem\TargetSystem.h" />
     <ClInclude Include="Src\Application\System\TextData\TextData.h" />
-    <ClInclude Include="Src\Application\System\WordColorRender\WordColorRender.h" />
+    <ClInclude Include="Src\Application\System\WordColorRender\TextRender.h" />
     <ClInclude Include="Src\Framework\Direct3D\KdMaterial.h" />
     <ClInclude Include="Src\Framework\Direct3D\Polygon\KdPolygon.h" />
     <ClInclude Include="Src\Framework\Direct3D\Polygon\KdSquarePolygon.h" />
@@ -350,9 +354,13 @@
     <ClCompile Include="Src\Application\Scene\SceneManager.cpp" />
     <ClCompile Include="Src\Application\Scene\SettingScene\SettingScene.cpp" />
     <ClCompile Include="Src\Application\Scene\StartScene\StartScene.cpp" />
+    <ClCompile Include="Src\Application\System\BulletManager\BulletManager.cpp" />
+    <ClCompile Include="Src\Application\System\EnemyManager\EnemyManager.cpp" />
+    <ClCompile Include="Src\Application\System\InputManager\TextMatcher.cpp" />
     <ClCompile Include="Src\Application\System\InputManager\InputManager.cpp" />
+    <ClCompile Include="Src\Application\System\TargetSystem\TargetSystem.cpp" />
     <ClCompile Include="Src\Application\System\TextData\TextData.cpp" />
-    <ClCompile Include="Src\Application\System\WordColorRender\WordColorRender.cpp" />
+    <ClCompile Include="Src\Application\System\WordColorRender\TextRender.cpp" />
     <ClCompile Include="Src\Framework\Direct3D\KdMaterial.cpp">
       <SubType>
       </SubType>

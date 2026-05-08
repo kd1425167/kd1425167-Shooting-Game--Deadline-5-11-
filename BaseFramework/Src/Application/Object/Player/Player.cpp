@@ -4,11 +4,13 @@ void Player::Init()
 {
 	m_tex.Load("Asset/Textures/Object/Player/SmallPlayer.png");
 	m_pos = {-420 , 0};	// 0,0 で初期化
+	m_aliveFlg = true;
+	m_objType = ObjectType::Player;
 }
 
 void Player::Update()
 {
-	
+	//当たり判定?
 }
 
 void Player::Draw()

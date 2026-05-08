@@ -2,11 +2,46 @@
 #include "../SceneManager.h"
 #include "../../Object/Player/Player.h"
 #include "../../Object/Enemy/Enemy.h"
-#include "../../Object/Bullet/bullet.h"
+#include "../../Object/Bullet/Bullet.h"
 
+
+
+void GameScene::PreUpdate()
+{
+	// Updateの前の更新処理
+// オブジェクトリストの整理をしておく
+
+// イテレータとは　・・・　コンテナクラス用のポインタ(のようなモノ)
+// コンテナを先頭から末尾まで辿る際に使用
+
+// イテレータ作成　ベタ書き
+//std::vector<std::shared_ptr<BaseObject>>::iterator it;
+//it = m_objList.begin();
+
+// イテレータ作成 auto版
+	auto it = m_objList.begin();
+
+	while (it != m_objList.end())	// end() は 最後の要素の1個後ろを返す
+	{
+		// オブジェクトの有効チェック
+		if ((*it)->GetAliveFlg() == false)
+		{
+			// 無効なオブジェクトをリストから削除
+			it = m_objList.erase(it);
+		}
+		else
+		{
+			it++;	// 次の要素へイテレータを進める
+		}
+	}
+
+	// ↑のループ式の後には有効なオブジェクトだけのリストに整理されている
+
+}
 
 void GameScene::Init()
 {
+	srand((unsigned int)time(nullptr));
 	m_tex.Load("Asset/Textures/GameScene.png");
 
 	//プレイヤー
@@ -21,17 +56,15 @@ void GameScene::Init()
 	enemy->Init();						// ②初期化
 	m_objList.push_back(enemy);			// ③リストへ追加
 
-	//弾
-	std::shared_ptr<Bullet>bullet;
-	bullet = std::make_shared<Bullet>();	// ①インスタンスを生成
-	bullet->Init();							// ②初期化
-	m_objList.push_back(bullet);			// ③リストへ追加
-
+	for (int i = 0; i < 5; i++)
+	{
+		m_enemyManager.Spawn();
+	}
 }
 
 void GameScene::Update()
 {
-	if (GetAsyncKeyState('Z') & 0x8000)
+	if (GetAsyncKeyState(VK_BACK) & 0x8000)
 	{
 		SceneManager::Instance().SetNextScene(SceneManager::SceneType::Start);
 	}	//Zキーを押す、StartSceneに移行する
@@ -42,9 +75,31 @@ void GameScene::Update()
 		m_objList[i]->Update();
 	}
 
-	IsGetHit();
+	char input;
+	
+	
+	if (m_input.GetInputChar(input))
+	{
+		m_targetSystem.FindTarget(m_enemyManager.enemies, input);
 
+		auto target = m_targetSystem.currentTarget;
 
+		if (target)
+		{
+			if (target->CheckChar(input))
+			{
+				m_bulletManager.Spawn(target);
+
+				if (target->IsComplete())
+				{
+					target->OnHit();
+					m_targetSystem.ClearTarget();
+				}
+			}
+		}
+	}
+	m_enemyManager.Update();
+	m_bulletManager.Update();
 }
 
 void GameScene::DrawSprite()
@@ -56,30 +111,11 @@ void GameScene::DrawSprite()
 	{
 		m_objList[i]->Draw();
 	}
+	m_bulletManager.Draw();
+	m_enemyManager.Draw();
 	
 }
 
 void GameScene::Release()
 {
-}
-
-void GameScene::IsGetHit()			//当たり判定
-{
-	for (auto& objA : m_objList)
-	{
-		auto enemy = std::dynamic_pointer_cast<Enemy>(objA);
-		if (!enemy)continue;
-
-		for (auto& objB : m_objList)
-		{
-			auto bullet = std::dynamic_pointer_cast<Bullet>(objB);
-			if (!bullet)continue;
-
-			if (enemy->m_pos.x == bullet->m_pos.x)
-			{
-				enemy->IsAlive(false);
-				bullet->OnHit(false);
-			}
-		}
-	}
 }

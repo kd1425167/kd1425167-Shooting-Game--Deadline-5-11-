@@ -112,6 +112,15 @@
     <Filter Include="Src\Application\System\WordColorRender">
       <UniqueIdentifier>{24976ae1-11a5-47cd-8ab8-4761db5b096b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\System\TargetSystem">
+      <UniqueIdentifier>{06c1dc24-5dd9-4b91-8e6e-f233c9729552}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\System\EnemyManager">
+      <UniqueIdentifier>{22c338e8-43c2-4d21-9d7a-9380c2184cfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\System\BulletManager">
+      <UniqueIdentifier>{83c19167-a373-446b-9180-87fc3ffb7c37}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -315,11 +324,23 @@
     <ClInclude Include="Src\Application\System\InputManager\InputManager.h">
       <Filter>Src\Application\System\InputManager</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\System\WordColorRender\WordColorRender.h">
+    <ClInclude Include="Src\Application\System\WordColorRender\TextRender.h">
       <Filter>Src\Application\System\WordColorRender</Filter>
     </ClInclude>
     <ClInclude Include="Src\Application\System\TextData\TextData.h">
       <Filter>Src\Application\System\TextData</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\System\InputManager\TextMatcher.h">
+      <Filter>Src\Application\System\InputManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\System\TargetSystem\TargetSystem.h">
+      <Filter>Src\Application\System\TargetSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\System\EnemyManager\EnemyManager.h">
+      <Filter>Src\Application\System\EnemyManager</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\System\BulletManager\BulletManager.h">
+      <Filter>Src\Application\System\BulletManager</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -494,11 +515,23 @@
     <ClCompile Include="Src\Application\System\InputManager\InputManager.cpp">
       <Filter>Src\Application\System\InputManager</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\System\WordColorRender\WordColorRender.cpp">
+    <ClCompile Include="Src\Application\System\WordColorRender\TextRender.cpp">
       <Filter>Src\Application\System\WordColorRender</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\System\TextData\TextData.cpp">
       <Filter>Src\Application\System\TextData</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\System\InputManager\TextMatcher.cpp">
+      <Filter>Src\Application\System\InputManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\System\TargetSystem\TargetSystem.cpp">
+      <Filter>Src\Application\System\TargetSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\System\EnemyManager\EnemyManager.cpp">
+      <Filter>Src\Application\System\EnemyManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\System\BulletManager\BulletManager.cpp">
+      <Filter>Src\Application\System\BulletManager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
